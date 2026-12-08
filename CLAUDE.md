@@ -1,6 +1,6 @@
 # CLAUDE.md: TTYD64 port on PaperBoat
 
-This file holds the stable rules for working on the TTYD64 port in this repository. Current state, open PRs and the next task are in [ttyd64-port STATUS.md](https://github.com/willypete10ag/ttyd64-port/blob/main/STATUS.md). The full contributor rules are in [ttyd64-port AGENTS.md](https://github.com/willypete10ag/ttyd64-port/blob/main/AGENTS.md). Where the older `AGENTS.md` in this repository conflicts with this file (per-PR evidence publication, owner approval for each merge), this file and ttyd64-port's [ADR 0009](https://github.com/willypete10ag/ttyd64-port/blob/main/docs/decisions/0009-claude-led-workflow.md) win.
+This file holds the stable rules for working on the TTYD64 port in this repository. Current state, open PRs and the next task are in [ttyd64-port STATUS.md](https://github.com/willypete10ag/ttyd64-port/blob/main/STATUS.md). The full contributor rules are in [ttyd64-port AGENTS.md](https://github.com/willypete10ag/ttyd64-port/blob/main/AGENTS.md). `AGENTS.md` in this repository is a short summary of the same rules for other contributors, such as Codex.
 
 ## What this branch is
 
