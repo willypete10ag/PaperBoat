@@ -1,4 +1,5 @@
 #include "states.h"
+#include "ttyd64_partner_hp.h"
 
 enum {
     // BTL_SUBSTATE_INIT        = 0,
@@ -98,7 +99,7 @@ void btl_state_update_next_enemy(void) {
 
             if (partner != nullptr) {
                 partner->flags &= ~ACTOR_FLAG_SHOW_STATUS_ICONS;
-                partner->flags |= ACTOR_FLAG_USING_IDLE_ANIM;
+                ttyd64_partner_apply_idle(partner);
             }
 
             gBattleStatus.flags2 &= ~BS_FLAGS2_PLAYER_TURN_USED;

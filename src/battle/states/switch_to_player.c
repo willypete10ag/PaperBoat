@@ -16,11 +16,7 @@ void btl_state_update_switch_to_player(void) {
         player->flags |= ACTOR_FLAG_SHOW_STATUS_ICONS;
         if (partner != nullptr) {
             partner->flags |= ACTOR_FLAG_SHOW_STATUS_ICONS;
-            if (!ttyd64_partner_combat_active(partner) || ttyd64_partner_combat_alive()) {
-                partner->flags |= ACTOR_FLAG_USING_IDLE_ANIM;
-            } else {
-                partner->flags &= ~ACTOR_FLAG_USING_IDLE_ANIM;
-            }
+            ttyd64_partner_apply_idle(partner);
         }
 
         for (i = 0; i < ARRAY_COUNT(gBattleStatus.enemyActors); i++) {

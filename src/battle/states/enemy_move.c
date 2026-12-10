@@ -144,7 +144,8 @@ void btl_state_update_enemy_move(void) {
                 if (player->statusAfflicted != 0) {
                     player->flags |= ACTOR_FLAG_SHOW_STATUS_ICONS | ACTOR_FLAG_USING_IDLE_ANIM;
                     if (partner != nullptr) {
-                        partner->flags |= ACTOR_FLAG_SHOW_STATUS_ICONS | ACTOR_FLAG_USING_IDLE_ANIM;
+                        partner->flags |= ACTOR_FLAG_SHOW_STATUS_ICONS;
+                        ttyd64_partner_apply_idle(partner);
                     }
                     btl_cam_use_preset(BTL_CAM_PLAYER_STATUS_AFFLICTED);
 
@@ -205,7 +206,8 @@ void btl_state_update_enemy_move(void) {
             if (partner != nullptr) {
                 if (partner->statusAfflicted == STATUS_KEY_KO) {
                     player->flags |= ACTOR_FLAG_SHOW_STATUS_ICONS | ACTOR_FLAG_USING_IDLE_ANIM;
-                    partner->flags |= ACTOR_FLAG_SHOW_STATUS_ICONS | ACTOR_FLAG_USING_IDLE_ANIM;
+                    partner->flags |= ACTOR_FLAG_SHOW_STATUS_ICONS;
+                    ttyd64_partner_apply_idle(partner);
                     btl_cam_use_preset(BTL_CAM_PARTNER_INJURED);
                     btl_show_battle_message(BTL_MSG_PARTNER_INJURED, 60);
                     partner->statusAfflicted = 0;

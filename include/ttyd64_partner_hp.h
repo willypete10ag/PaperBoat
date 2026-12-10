@@ -41,11 +41,17 @@ s32 ttyd64_use_consumable_on_partner(s32 invSlot, s32 partnerID);
 void ttyd64_partner_hp_begin_battle(void);
 void ttyd64_partner_hp_bind_actor(Actor* actor);
 void ttyd64_partner_hp_unbind_actor(Actor* actor);
+// Adapter-owned presentation must be released before the actor is freed.
+void ttyd64_partner_lifecycle_release(s32 partnerID, Actor* actor);
+void ttyd64_bow_clear_hidden_team(Actor* actor);
+void ttyd64_watt_remove_effects(Actor* actor);
 
 // Recruited world adapters; HP data alone does not admit a recipient or actor.
 b32 ttyd64_has_world_hp_partner(void);
 // Only the currently bound, supported partner can own combat HP.
 b32 ttyd64_partner_combat_active(Actor* actor);
+// Sets native idle, or clears it for a bound partner at 0 HP.
+void ttyd64_partner_apply_idle(Actor* actor);
 void ttyd64_partner_combat_load_hp(Actor* actor);
 void ttyd64_partner_combat_store_hp(Actor* actor);
 b32 ttyd64_partner_combat_begin_defeat(void);
@@ -93,8 +99,23 @@ s32 ttyd64_partner_hp_display(void);
 s32 ttyd64_partner_hp_display_partner(void);
 
 API_CALLABLE(Ttyd64PartnerHPState);
+API_CALLABLE(Ttyd64PartnerUsesHP);
+API_CALLABLE(Ttyd64PartnerRestoreFlight);
+API_CALLABLE(Ttyd64PartnerRecoveryHeight);
 API_CALLABLE(Ttyd64PartnerRestoreDeadPose);
+API_CALLABLE(Ttyd64PartnerDeadCheck);
 extern EvtScript EVS_Ttyd64PartnerDeath;
+extern EvtScript EVS_Ttyd64PartnerDrop;
+
+// Shared dead-state guard for partner entry scripts (HandleEvent tail,
+// HandlePhase, Celebrate, RunAway, RunAwayFail). When the bound partner is at
+// 0 HP it restores the dead pose and returns from the calling script. It
+// overwrites LVar0. Vanilla and unbound partners fall through unchanged.
+#define Ttyd64PartnerDeadGuard \
+    Call(Ttyd64PartnerDeadCheck) \
+    IfNe(LVar0, false) \
+        Return \
+    EndIf
 
 #ifdef __cplusplus
 }

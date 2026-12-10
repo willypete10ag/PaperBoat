@@ -1,4 +1,5 @@
 #include "states.h"
+#include "ttyd64_partner_hp.h"
 #include "battle/battle.h"
 #include "battle/battle_menu.h"
 #include "sprite/npc/Twink.h"
@@ -109,7 +110,7 @@ void btl_state_update_twink_menu(void) {
             player->flags &= ~ACTOR_FLAG_USING_IDLE_ANIM;
             player->flags |= ACTOR_FLAG_SHOW_STATUS_ICONS;
             if (partner != nullptr) {
-                partner->flags |= ACTOR_FLAG_USING_IDLE_ANIM;
+                ttyd64_partner_apply_idle(partner);
                 partner->flags |= ACTOR_FLAG_SHOW_STATUS_ICONS;
             }
 

@@ -43,7 +43,7 @@ void btl_state_update_transfer_turn(void) {
         player->flags |= ACTOR_FLAG_USING_IDLE_ANIM;
         if (partner != nullptr) {
             partner->flags &= ~ACTOR_FLAG_SHOW_STATUS_ICONS;
-            partner->flags |= ACTOR_FLAG_USING_IDLE_ANIM;
+            ttyd64_partner_apply_idle(partner);
         }
 
         gBattleSubState = BTL_SUBSTATE_RESET_ENEMIES;
@@ -198,7 +198,7 @@ void btl_state_update_transfer_turn(void) {
             player->flags &= ~ACTOR_FLAG_SHOW_STATUS_ICONS;
             partner->flags &= ~ACTOR_FLAG_SHOW_STATUS_ICONS;
             player->flags |= ACTOR_FLAG_USING_IDLE_ANIM;
-            partner->flags |= ACTOR_FLAG_USING_IDLE_ANIM;
+            ttyd64_partner_apply_idle(partner);
             state = &partner->state;
             if (!battleStatus->outtaSightActive) {
                 partner->state.curPos.x = partner->homePos.x;
@@ -273,7 +273,7 @@ void btl_state_update_transfer_turn(void) {
         player->flags |= ACTOR_FLAG_USING_IDLE_ANIM;
         if (partner != nullptr) {
             partner->flags &= ~ACTOR_FLAG_SHOW_STATUS_ICONS;
-            partner->flags |= ACTOR_FLAG_USING_IDLE_ANIM;
+            ttyd64_partner_apply_idle(partner);
         }
         gBattleSubState = BTL_SUBSTATE_NOTIFY_ENEMY_PHASE;
         gBattleStatus.flags2 &= ~BS_FLAGS2_PLAYER_TURN_USED;
