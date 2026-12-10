@@ -62,7 +62,7 @@ void btl_state_update_end_turn(void) {
             player->flags &= ~ACTOR_FLAG_SHOW_STATUS_ICONS;
             partner->flags &= ~ACTOR_FLAG_SHOW_STATUS_ICONS;
             player->flags |= ACTOR_FLAG_USING_IDLE_ANIM;
-            partner->flags |= ACTOR_FLAG_USING_IDLE_ANIM;
+            ttyd64_partner_apply_idle(partner);
             partner->state.curPos.x = partner->homePos.x;
             partner->state.curPos.z = partner->homePos.z;
             partner->state.goalPos.x = player->homePos.x;

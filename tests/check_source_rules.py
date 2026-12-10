@@ -202,6 +202,31 @@ def check_electric_source(source, reference, provenance):
     print('Independent electric source:2 identities /4 power cells, active selected-actor Static and shared-FP consumers; static wiring, not gameplay/world/partner-owned parity.')
 
 
+def check_partner_dead_state(source):
+    """Audit 3 R3-N1 and R3-N2: idle is gated where battle states set it, and
+    partner entry scripts share one dead-state guard."""
+    render = (source / 'src/battle/actor_rendering.c').read_text()
+    assert not re.search(r'flags\s*&=\s*~ACTOR_FLAG_USING_IDLE_ANIM', render), \
+        'Render path must not write partner idle state'
+    for path in sorted((source / 'src/battle/states').glob('*.c')):
+        text = path.read_text()
+        bad = re.findall(r'partner(?:Actor)?->flags\s*\|=[^;]*ACTOR_FLAG_USING_IDLE_ANIM', text)
+        if path.name != 'menu_peach.c':  # Peach battles never bind partner HP
+            assert not bad, f'{path.name}: set partner idle through ttyd64_partner_apply_idle'
+    guard = re.compile(r'IfEq\(LVar1, 0\)\s*Call\(Ttyd64PartnerRestoreDeadPose\)\s*Return')
+    for name in ('goombario', 'kooper', 'bombette', 'parakarry', 'bow', 'watt', 'sushie', 'lakilester'):
+        text = (source / f'src/battle/partner/{name}.c').read_text()
+        assert not guard.search(text), f'{name}.c: use Ttyd64PartnerDeadGuard'
+        handle = re.search(r'EvtScript N\(EVS_HandleEvent\) = \{\n(.*?)\n\};', text, re.S)
+        assert handle and 'Ttyd64PartnerDeadGuard' in handle[1], f'{name}.c: HandleEvent lacks dead guard'
+    for name in ('parakarry', 'bow', 'watt', 'sushie', 'lakilester'):
+        text = (source / f'src/battle/partner/{name}.c').read_text()
+        for script in ('HandlePhase', 'Celebrate'):
+            body = re.search(r'EvtScript N\(EVS_' + script + r'\) = \{\n(.*?)\n\};', text, re.S)
+            assert body and body[1].lstrip().startswith('Ttyd64PartnerDeadGuard'), \
+                f'{name}.c: {script} must start with the dead guard'
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source', type=Path, required=True)
@@ -278,6 +303,7 @@ def main():
     check_food_source(source, reference, provenance)
     check_electric_source(source, reference, provenance)
     check_world_special_source(source, reference, provenance)
+    check_partner_dead_state(source)
     print(f'Source {provenance["ttyd64_commit"]}: {len(expected)} semantic FP/BP rows and33 HP cells match; '
           f'{len(vanilla)} Vanilla base rows preserved. Excluded IDs: '
           + ','.join(hex(index) for index in excluded))

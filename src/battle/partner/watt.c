@@ -642,14 +642,8 @@ EvtScript N(EVS_HandleEvent) = {
             Call(N(WattFXEnable))
         CaseDefault
     EndSwitch
-    Call(Ttyd64PartnerHPState)
-    IfNe(LVar0, 0)
-        IfEq(LVar1, 0)
-            Call(Ttyd64PartnerRestoreDeadPose)
-            Return
-        EndIf
-        Call(Ttyd64PartnerRestoreFlight)
-    EndIf
+    Ttyd64PartnerDeadGuard
+    Call(Ttyd64PartnerRestoreFlight)
     Call(UseIdleAnimation, ACTOR_PARTNER, true)
     Return
     End
@@ -672,13 +666,7 @@ EvtScript N(EVS_TakeTurn) = {
 };
 
 EvtScript N(EVS_Celebrate) = {
-    Call(Ttyd64PartnerHPState)
-    IfNe(LVar0, 0)
-        IfEq(LVar1, 0)
-            Call(Ttyd64PartnerRestoreDeadPose)
-            Return
-        EndIf
-    EndIf
+    Ttyd64PartnerDeadGuard
     Call(N(WattFXEnable))
     Call(N(WattFXSetEffect), 1)
     SetConst(LVar0, PRT_MAIN)
@@ -691,13 +679,7 @@ EvtScript N(EVS_Celebrate) = {
 };
 
 EvtScript N(EVS_RunAway) = {
-    Call(Ttyd64PartnerHPState)
-    IfNe(LVar0, 0)
-        IfEq(LVar1, 0)
-            Call(Ttyd64PartnerRestoreDeadPose)
-            Return
-        EndIf
-    EndIf
+    Ttyd64PartnerDeadGuard
     Call(N(WattFXEnable))
     Call(N(WattFXSetEffect), 1)
     SetConst(LVar0, PRT_MAIN)
@@ -708,13 +690,7 @@ EvtScript N(EVS_RunAway) = {
 };
 
 EvtScript N(EVS_RunAwayFail) = {
-    Call(Ttyd64PartnerHPState)
-    IfNe(LVar0, 0)
-        IfEq(LVar1, 0)
-            Call(Ttyd64PartnerRestoreDeadPose)
-            Return
-        EndIf
-    EndIf
+    Ttyd64PartnerDeadGuard
     Call(N(WattFXEnable))
     Call(N(WattFXSetEffect), 1)
     Call(UseIdleAnimation, ACTOR_PARTNER, false)
@@ -731,13 +707,7 @@ EvtScript N(EVS_RunAwayFail) = {
 };
 
 EvtScript N(EVS_HandlePhase) = {
-    Call(Ttyd64PartnerHPState)
-    IfNe(LVar0, 0)
-        IfEq(LVar1, 0)
-            Call(Ttyd64PartnerRestoreDeadPose)
-            Return
-        EndIf
-    EndIf
+    Ttyd64PartnerDeadGuard
     Return
     End
 };

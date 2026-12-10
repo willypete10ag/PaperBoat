@@ -189,6 +189,18 @@ API_CALLABLE(Ttyd64PartnerRestoreDeadPose) {
     return ApiStatus_DONE2;
 }
 
+// Backs Ttyd64PartnerDeadGuard: LVar0 is true when the bound partner is at
+// 0 HP, after the dead pose has been restored.
+API_CALLABLE(Ttyd64PartnerDeadCheck) {
+    b32 dead = ttyd64_partner_combat_active(gBattleStatus.partnerActor)
+        && ttyd64_get_partner_hp(gPlayerData.curPartner) == 0;
+    if (dead) {
+        Ttyd64PartnerRestoreDeadPose(script, isInitialCall);
+    }
+    script->varTable[0] = dead;
+    return ApiStatus_DONE2;
+}
+
 // A short native Recover can finish before the 20-frame world reveal. Track
 // the reveal independently and await it before releasing the death event.
 EvtScript EVS_Ttyd64PartnerRevealWorld = {

@@ -553,14 +553,8 @@ EvtScript N(EVS_HandleEvent) = {
         EndCaseGroup
         CaseDefault
     EndSwitch
-    Call(Ttyd64PartnerHPState)
-    IfNe(LVar0, 0)
-        IfEq(LVar1, 0)
-            Call(Ttyd64PartnerRestoreDeadPose)
-            Return
-        EndIf
-        Call(Ttyd64PartnerRestoreFlight)
-    EndIf
+    Ttyd64PartnerDeadGuard
+    Call(Ttyd64PartnerRestoreFlight)
     Call(UseIdleAnimation, ACTOR_PARTNER, true)
     Return
     End
@@ -583,13 +577,7 @@ EvtScript N(EVS_TakeTurn) = {
 };
 
 EvtScript N(EVS_Celebrate) = {
-    Call(Ttyd64PartnerHPState)
-    IfNe(LVar0, 0)
-        IfEq(LVar1, 0)
-            Call(Ttyd64PartnerRestoreDeadPose)
-            Return
-        EndIf
-    EndIf
+    Ttyd64PartnerDeadGuard
     Call(SetAnimation, ACTOR_PARTNER, -1, ANIM_BattleSushie_Celebrate)
     Wait(36)
     Call(SetAnimation, ACTOR_PARTNER, -1, ANIM_BattleSushie_Idle)
@@ -598,13 +586,7 @@ EvtScript N(EVS_Celebrate) = {
 };
 
 EvtScript N(EVS_RunAway) = {
-    Call(Ttyd64PartnerHPState)
-    IfNe(LVar0, 0)
-        IfEq(LVar1, 0)
-            Call(Ttyd64PartnerRestoreDeadPose)
-            Return
-        EndIf
-    EndIf
+    Ttyd64PartnerDeadGuard
     SetConst(LVar0, PRT_MAIN)
     SetConst(LVar1, ANIM_BattleSushie_Run)
     ExecWait(EVS_Partner_RunAway)
@@ -613,13 +595,7 @@ EvtScript N(EVS_RunAway) = {
 };
 
 EvtScript N(EVS_RunAwayFail) = {
-    Call(Ttyd64PartnerHPState)
-    IfNe(LVar0, 0)
-        IfEq(LVar1, 0)
-            Call(Ttyd64PartnerRestoreDeadPose)
-            Return
-        EndIf
-    EndIf
+    Ttyd64PartnerDeadGuard
     Call(UseIdleAnimation, ACTOR_PARTNER, false)
     Call(SetGoalToHome, ACTOR_PARTNER)
     Call(SetActorSpeed, ACTOR_PARTNER, Float(6.0))
@@ -633,13 +609,7 @@ EvtScript N(EVS_RunAwayFail) = {
 };
 
 EvtScript N(EVS_HandlePhase) = {
-    Call(Ttyd64PartnerHPState)
-    IfNe(LVar0, 0)
-        IfEq(LVar1, 0)
-            Call(Ttyd64PartnerRestoreDeadPose)
-            Return
-        EndIf
-    EndIf
+    Ttyd64PartnerDeadGuard
     Return
     End
 };

@@ -1,4 +1,5 @@
 #include "ttyd64_actor_modifiers.h"
+#include "ttyd64_partner_hp.h"
 #include "common.h"
 #include "effects.h"
 #include "battle/battle.h"
@@ -2772,6 +2773,8 @@ API_CALLABLE(UseIdleAnimation) {
         actor->flags &= ~ACTOR_FLAG_USING_IDLE_ANIM;
         actor->flags &= ~ACTOR_FLAG_SHOW_STATUS_ICONS;
         clear_actor_static_pal_adjustments(actor);
+    } else if (actor == gBattleStatus.partnerActor) {
+        ttyd64_partner_apply_idle(actor);
     } else {
         actor->flags |= ACTOR_FLAG_USING_IDLE_ANIM;
     }

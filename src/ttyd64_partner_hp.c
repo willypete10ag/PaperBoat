@@ -497,6 +497,22 @@ b32 ttyd64_partner_combat_alive(void) {
         && !(DeathScriptID != 0 && does_script_exist(DeathScriptID));
 }
 
+// Battle states re-enable partner idle at phase and menu transitions. A bound
+// HP partner at 0 HP must keep its dead pose, so those transitions call this
+// instead of setting the flag. Vanilla and unbound actors get native idle.
+void ttyd64_partner_apply_idle(Actor* actor) {
+    if (actor == nullptr) {
+        return;
+    }
+    // Uses the actor's HP, not combat_alive(): a Life Shroom revival inside the
+    // death script must get idle back before that script ends.
+    if (!ttyd64_partner_combat_active(actor) || actor->curHP > 0) {
+        actor->flags |= ACTOR_FLAG_USING_IDLE_ANIM;
+    } else {
+        actor->flags &= ~ACTOR_FLAG_USING_IDLE_ANIM;
+    }
+}
+
 // PartnersHP.patch: only Refresh and Smooch include a living HP partner.
 b32 ttyd64_partner_combat_recovers_team(s32 moveID) {
     return (moveID == MOVE_REFRESH || moveID == MOVE_SMOOCH) && ttyd64_partner_combat_alive();

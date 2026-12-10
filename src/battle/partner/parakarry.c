@@ -718,14 +718,6 @@ EvtScript N(EVS_Ttyd64Drop) = {
     End
 };
 
-API_CALLABLE(N(RestoreFlight)) {
-    Actor* actor = gBattleStatus.partnerActor;
-    if (ttyd64_partner_combat_active(actor) && actor->curHP > 0) {
-        actor->homePos.y = actor->curPos.y = ttyd64_partner_battle_home_y(gPlayerData.curPartner);
-    }
-    return ApiStatus_DONE2;
-}
-
 EvtScript N(EVS_HandleEvent) = {
     Call(UseIdleAnimation, ACTOR_PARTNER, false)
     Call(InterruptActionCommand)
@@ -810,14 +802,8 @@ EvtScript N(EVS_HandleEvent) = {
         EndCaseGroup
         CaseDefault
     EndSwitch
-    Call(Ttyd64PartnerHPState)
-    IfNe(LVar0, 0)
-        IfEq(LVar1, 0)
-            Call(Ttyd64PartnerRestoreDeadPose)
-            Return
-        EndIf
-        Call(N(RestoreFlight))
-    EndIf
+    Ttyd64PartnerDeadGuard
+    Call(Ttyd64PartnerRestoreFlight)
     Call(UseIdleAnimation, ACTOR_PARTNER, true)
     Return
     End
@@ -842,13 +828,7 @@ EvtScript N(EVS_TakeTurn) = {
 };
 
 EvtScript N(EVS_Celebrate) = {
-    Call(Ttyd64PartnerHPState)
-    IfEq(LVar0, true)
-        IfEq(LVar1, 0)
-            Call(Ttyd64PartnerRestoreDeadPose)
-            Return
-        EndIf
-    EndIf
+    Ttyd64PartnerDeadGuard
     SetConst(LVar0, PRT_MAIN)
     SetConst(LVar1, ANIM_BattleParakarry_Celebrate)
     SetConst(LVar2, ANIM_BattleParakarry_Walk)
@@ -902,13 +882,7 @@ EvtScript N(firstStrike) = {
 };
 
 EvtScript N(runAway) = {
-    Call(Ttyd64PartnerHPState)
-    IfEq(LVar0, true)
-        IfEq(LVar1, 0)
-            Call(Ttyd64PartnerRestoreDeadPose)
-            Return
-        EndIf
-    EndIf
+    Ttyd64PartnerDeadGuard
     SetConst(LVar0, PRT_MAIN)
     SetConst(LVar1, ANIM_BattleParakarry_Run)
     ExecWait(EVS_Partner_RunAway)
@@ -917,13 +891,7 @@ EvtScript N(runAway) = {
 };
 
 EvtScript N(runAwayFail) = {
-    Call(Ttyd64PartnerHPState)
-    IfEq(LVar0, true)
-        IfEq(LVar1, 0)
-            Call(Ttyd64PartnerRestoreDeadPose)
-            Return
-        EndIf
-    EndIf
+    Ttyd64PartnerDeadGuard
     Call(UseIdleAnimation, ACTOR_PARTNER, false)
     Call(SetGoalToHome, ACTOR_PARTNER)
     Call(SetActorSpeed, ACTOR_PARTNER, Float(6.0))
@@ -937,13 +905,7 @@ EvtScript N(runAwayFail) = {
 };
 
 EvtScript N(EVS_HandlePhase) = {
-    Call(Ttyd64PartnerHPState)
-    IfEq(LVar0, true)
-        IfEq(LVar1, 0)
-            Call(Ttyd64PartnerRestoreDeadPose)
-            Return
-        EndIf
-    EndIf
+    Ttyd64PartnerDeadGuard
     Return
     End
 };
